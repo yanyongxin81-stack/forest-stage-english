@@ -1,0 +1,12 @@
+backend/.venv/
+backend/.venv-broken/
+backend/__pycache__/
+backend/app/__pycache__/
+**/__pycache__/
+backend/forest_stage.db
+backend/test.db
+backend/uploads/*
+!backend/uploads/.gitkeep
+frontend/node_modules/
+frontend/dist/
+.pytest_cache/
