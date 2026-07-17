@@ -25,7 +25,7 @@ async function choose(c){await req('/story/progress',{method:'POST',body:JSON.st
 function wordsIn(text){let out=[{text,start:0,word:null}], lower=text.toLowerCase();const found=vocabs.value.map(v=>({v,i:lower.search(new RegExp(`\\b${v.word.toLowerCase()}\\b`))})).filter(x=>x.i>=0).sort((a,b)=>a.i-b.i);if(!found.length)return out;out=[];let pos=0;for(const f of found){if(f.i<pos)continue;out.push({text:text.slice(pos,f.i),start:pos});out.push({text:text.slice(f.i,f.i+f.v.word.length),start:f.i,word:f.v});pos=f.i+f.v.word.length}out.push({text:text.slice(pos),start:pos});return out}
 async function ensureVocab(){if(!vocabs.value.length)vocabs.value=await req('/vocabulary')}
 async function openWord(v){selectedWord.value=v}
-function play(text,voice='narrator',rate=1,lang='en-US'){stop();speaking.value=true;provider.speak(text,lang,voice,rate*globalRate.value)}
+function play(text,voice='narrator',rate=1,lang='en-US'){stop();speaking.value=provider.speak(text,lang,voice,rate*globalRate.value)}
 function playNode(){if(!node.value)return;if(node.value.audio_url){stop();audio.value=new Audio(API.replace(/\/api$/,'')+node.value.audio_url);audio.value.onended=()=>speaking.value=false;audio.value.play();speaking.value=true}else play(node.value.text_en,node.value.voice_id,node.value.speech_rate)}
 function pause(){if(audio.value)audio.value.pause();else provider.pause();speaking.value=false}
 function resume(){if(audio.value)audio.value.play();else provider.resume();speaking.value=true}
